@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard de Chamados T.I — Teksea</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <span class="logo-dot"></span>
+      TI Desk <span style="color:var(--text3);font-weight:400;font-size:.85rem;margin-left:.5rem">/ Teksea</span>
+    </div>
+    <div class="header-right">
+      <span id="relogio"></span>
+      <div class="avatar">BP</div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="wrapper">
+
+    <h1 class="page-title">Central de Chamados</h1>
+    <p class="page-sub">
+      Bem-vindo, <strong>Bruno Pires</strong> · 
+      <span id="data-hoje"></span> · 
+      <strong id="total-abertos-sub"></strong> tickets abertos hoje
+    </p>
+
+    <!-- KPI CARDS -->
+    <div class="cards-grid">
+      <div class="card azul">
+        <div class="card-label">Total de tickets</div>
+        <div class="card-value" id="kpi-total">—</div>
+        <div class="card-sub">todos os registros</div>
+        <div class="card-icon">🎫</div>
+      </div>
+      <div class="card laranja">
+        <div class="card-label">Em aberto</div>
+        <div class="card-value" id="kpi-abertos">—</div>
+        <div class="card-sub">novo + aguardando</div>
+        <div class="card-icon">📬</div>
+      </div>
+      <div class="card verde">
+        <div class="card-label">Resolvidos hoje</div>
+        <div class="card-value" id="kpi-hoje">—</div>
+        <div class="card-sub">27/04/2026</div>
+        <div class="card-icon">✅</div>
+      </div>
+      <div class="card amarelo">
+        <div class="card-label">Fora do SLA</div>
+        <div class="card-value" id="kpi-sla">—</div>
+        <div class="card-sub">requer atenção</div>
+        <div class="card-icon">⚠️</div>
+      </div>
+      <div class="card vermelho">
+        <div class="card-label">Críticos abertos</div>
+        <div class="card-value" id="kpi-criticos">—</div>
+        <div class="card-sub">urgência crítica</div>
+        <div class="card-icon">🚨</div>
+      </div>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="filters-bar">
+      <label>🔍</label>
+      <input type="text" id="busca" placeholder="Buscar por número, assunto ou cliente..." />
+
+      <label>Status</label>
+      <select id="sel-status">
+        <option value="todos">Todos</option>
+        <option value="novo">Novo</option>
+        <option value="aguardando">Aguardando</option>
+        <option value="resolvido">Resolvido</option>
+      </select>
+
+      <label>Urgência</label>
+      <select id="sel-urgencia">
+        <option value="todos">Todas</option>
+        <option value="critica">Crítica</option>
+        <option value="alta">Alta</option>
+        <option value="media">Média</option>
+        <option value="baixa">Baixa</option>
+      </select>
+
+      <label>Agente</label>
+      <select id="sel-agente"></select>
+
+      <button class="btn-reset" id="btn-reset">↺ Limpar filtros</button>
+    </div>
+
+    <!-- TABELA -->
+    <div class="table-section">
+      <div class="table-header">
+        <span class="table-title">Todos os tickets</span>
+        <span class="table-count" id="count">—</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-col="id">Núm. ▼</th>
+              <th data-col="assunto">Assunto</th>
+              <th data-col="aberto_em">Aberto em</th>
+              <th data-col="responsavel">Responsável</th>
+              <th data-col="servico">Serviço</th>
+              <th data-col="urgencia">Urgência</th>
+              <th data-col="status">Status</th>
+              <th data-col="sla">SLA</th>
+            </tr>
+          </thead>
+          <tbody id="corpo"></tbody>
+        </table>
+      </div>
+      <div class="table-footer">
+        <span id="footer-info"></span>
+        <span style="color:var(--text3)">Clique nos cabeçalhos para ordenar</span>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    Projeto de portfólio · Desenvolvido por 
+    <a href="https://github.com/SEU_USUARIO" target="_blank">Bruno Angelo Pires Cardoso</a>
+     · Inspirado na operação real de T.I da Teksea · 
+    <a href="https://github.com/SEU_USUARIO/dashboard-chamados" target="_blank">Ver no GitHub</a>
+  </footer>
+
+  <script src="dados.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Relógio e data
+    function tick() {
+      const now = new Date();
+      document.getElementById("relogio").textContent =
+        now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    }
+    tick(); setInterval(tick, 1000);
+    document.getElementById("data-hoje").textContent =
+      new Date().toLocaleDateString("pt-BR", { weekday:"long", day:"2-digit", month:"long", year:"numeric" });
+    // KPI sub
+    document.getElementById("total-abertos-sub").textContent =
+      tickets.filter(t => t.status === "novo" || t.status === "aguardando").length;
+  </script>
+</body>
+</html>
